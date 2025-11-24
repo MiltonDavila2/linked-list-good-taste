@@ -3,12 +3,16 @@
 void remove_cs101(list *l, list_item *target)
 {
         list_item *cur = l->head, *prev = NULL;
-        while (cur != target) {
+        while (cur != target)
+        {
                 prev = cur;
                 cur = cur->next;
         }
         if (prev)
                 prev->next = cur->next;
+        else if (cur) /* cur can be NULL if target not in list */
+                /* removing head */
+                l->head = cur->next;
         else
                 l->head = cur->next;
 }
@@ -68,7 +72,8 @@ size_t size(list *l)
 {
         size_t k = 0;
         list_item *cur = l->head;
-        while (cur) {
+        while (cur)
+        {
                 cur = cur->next;
                 k++;
         }
